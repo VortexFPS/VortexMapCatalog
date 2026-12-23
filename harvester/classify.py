@@ -12,7 +12,7 @@ from .db import init_db, load_config, set_meta
 # (Q3A, QL, UT99/UT2k4, HL, CS, Doom, Quake 1/2, Duke3D, Warsow)
 PROPRIETARY_PORT_RE = re.compile(
     r"(?:^|[_\-.])("
-    r"q3|q3a|q3dm\d+|q3tourney\d+|q3ctf\d+|pro-?q3|ql|q2|q2dm\d+|q2rdm\d+|q1|q1dm\d+|quake[123]|"
+    r"q3|q3a|(?:q3dm|q3tourney|q3ctf|q2dm|q2rdm|q1dm)\d+(?:ish|like|remix|redux)?|pro-?q3|ql|q2|q1|quake[123]|"
     r"ut|ut99|ut2k4|ut2004|dm-morpheus|ctf-face|facingworlds|"
     r"cs_|de_dust|de_aztec|de_inferno|fy_|awp_|gg_|hl_|crossfire|boot_camp|"
     r"duke|doom|e\dm\d|wolf|et_|warsow|cpm\d+|osp|ztn\d|hub3aero"
@@ -23,10 +23,11 @@ PROPRIETARY_PORT_RE = re.compile(
 # Well-known commercial FPS map layout names commonly remade from scratch in Xonotic/Nexuiz
 COMMERCIAL_LAYOUT_REMAKE_RE = re.compile(
     r"(?:^|[_\-.])("
-    r"rankin|liandri|deck16|deck17|morpheus|codex|hyperblast|cursein|antimony|"
+    r"(?:rankin|liandri|deck16|deck17|morpheus|codex|hyperblast|cursein|antimony|"
     r"aerowalk|bloodrun|bloodyrun|bloodcovenant|campgrounds|hektik|sinister|"
     r"furiousheights|toxicity|phrantic|overkill|cure|xowoken|awoken|"
-    r"thehighestground|longestyard|q3dm17|dm17|ztn3tourney1|t4|dm6|dm4|dm2|dm3"
+    r"thehighestground|longestyard|q3dm\d+|q3tourney\d+|dm17|ztn3tourney1)(?:ish|like|remix|redux)?|"
+    r"t4|dm6|dm4|dm2|dm3"
     r")(?:$|[_\-.])",
     re.I,
 )
