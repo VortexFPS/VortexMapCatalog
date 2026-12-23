@@ -1,0 +1,29 @@
+{
+  "archive_root": "archive",
+  "db_path": "data/catalog.db",
+  "web_host": "127.0.0.1",
+  "web_port": 8787,
+  "popular_server_threshold": 4,
+  "fps_gratis": {
+    "source_url": "https://dl.xonotic.fps.gratis/",
+    "index_json_url": "https://dl.xonotic.fps.gratis/index.json",
+    "maps_index_url": "https://xonotic.fps.gratis/ui/maps-index.json",
+    "maps_details_url": "https://xonotic.fps.gratis/ui/maps-details.json"
+  },
+  "xonotic_masters": [
+    ["dpm4.xonotic.xyz", 27777],
+    ["master3.xonotic.org", 27950],
+    ["master4.xonotic.org", 42863],
+    ["master1.xonotic.org", 42863],
+    ["master2.xonotic.org", 27950]
+  ],
+  "rexuiz_masters": [
+    ["dpmaster.tchr.no", 27950],
+    ["dpmaster.deathmask.net", 27950]
+  ],
+  "xonstat_base_url": "https://stats.xonotic.org",
+  "vortex_arena_exe_candidates": [],
+  "vortex_arena_data_candidates": [],
+  "vortex_user_maps_dir": "",
+  "rexuiz_local_data_dir": ""
+}

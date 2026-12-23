@@ -1,0 +1,23 @@
+# Never commit map binaries, archives, local machine overrides, or large runtime caches
+config.local.json
+*.pk3
+*.pk4
+*.dpk
+*.bsp
+*.zip
+*.7z
+*.tar.gz
+*.part
+archive/
+cache/
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/*.sqlite*
+data/raw/
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
+Thumbs.db

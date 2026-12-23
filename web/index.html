@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vortex Map Catalog — Xonotic, Rexuiz &amp; Nexuiz Archive</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2338bdf8'/><text x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='16' fill='%23050911'>VA</text></svg>" />
+  <link rel="stylesheet" href="/styles.css?v=2" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">VA</div>
+      <div>
+        <h1>Vortex Map Catalog</h1>
+        <p class="subtitle">Xonotic · Rexuiz · Nexuiz Historical · fps.gratis Archive</p>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab is-active" data-tab="maps">Maps</button>
+      <button class="tab" data-tab="servers">Servers &rarr; Maps</button>
+      <button class="tab" data-tab="history">Historical Revisions</button>
+      <button class="tab" data-tab="archive">Archive &amp; Downloads</button>
+    </nav>
+    <div class="kpi-strip" id="kpi-strip"></div>
+  </header>
+
+  <main>
+    <!-- MAPS VIEW -->
+    <section id="view-maps" class="view">
+      <div class="toolbar">
+        <div class="search-row">
+          <input type="search" id="search-input" placeholder="Search maps, authors, packs, tags (prefix -term to exclude)..." />
+          <select id="sort-select" title="Sort order">
+            <option value="popular">Most servers (Popular first)</option>
+            <option value="xonstat">Most played (XonStat)</option>
+            <option value="compat">Vortex Compatible first</option>
+            <option value="newest">Newest first</option>
+            <option value="smallest">Smallest first</option>
+            <option value="largest">Largest first</option>
+            <option value="name">By name (A–Z)</option>
+          </select>
+          <button id="toggle-builder-btn" class="btn btn-accent">Complex Filter Builder</button>
+          <button id="view-mode-btn" class="btn">Table View</button>
+          <button id="export-csv-btn" class="btn" title="Export current filtered results to CSV">Export CSV</button>
+        </div>
+
+        <div class="presets-row" id="presets-row">
+          <button class="pill" data-preset="all">All Maps</button>
+          <button class="pill pill-pop" data-preset="popular">Popular (4+ servers)</button>
+          <button class="pill pill-compat" data-preset="compatible">Vortex Compatible</button>
+          <button class="pill pill-gold" data-preset="popular_compat">Popular + Vortex Compatible</button>
+          <button class="pill" data-preset="compat_source">Compatible + .map Source</button>
+          <button class="pill" data-preset="live_servers">On Any Live Server</button>
+          <button class="pill" data-preset="rexuiz">Rexuiz Server Maps</button>
+          <button class="pill" data-preset="official">Official Nexuiz / Xonotic</button>
+          <button class="pill" data-preset="downloaded">Downloaded on S:\</button>
+          <button class="pill" data-preset="remakes">Layout Remakes (IP Review)</button>
+          <button class="pill" data-preset="proprietary">Proprietary Ports (Excluded)</button>
+        </div>
+
+        <div class="quick-selects">
+          <select id="q-gametype">
+            <option value="">Any game type</option>
+            <option value="dm">Deathmatch (dm)</option>
+            <option value="duel">Duel</option>
+            <option value="tdm">Team Deathmatch (tdm)</option>
+            <option value="ctf">Capture the Flag (ctf)</option>
+            <option value="ca">Clan Arena (ca)</option>
+            <option value="ft">Freeze Tag (ft)</option>
+            <option value="kh">Key Hunt (kh)</option>
+            <option value="lms">Last Man Standing (lms)</option>
+            <option value="ka">Keepaway (ka)</option>
+            <option value="dom">Domination (dom)</option>
+            <option value="cts">Race CTS (cts)</option>
+            <option value="rc">Race (rc)</option>
+            <option value="nb">Nexball (nb)</option>
+            <option value="ons">Onslaught (ons)</option>
+            <option value="as">Assault (as)</option>
+            <option value="inv">Invasion (inv)</option>
+          </select>
+          <select id="q-weapon">
+            <option value="">Any weapon</option>
+            <option value="weapon_vortex">Vortex</option>
+            <option value="weapon_devastator">Devastator</option>
+            <option value="weapon_grenadelauncher">Mortar</option>
+            <option value="weapon_electro">Electro</option>
+            <option value="weapon_crylink">Crylink</option>
+            <option value="weapon_hagar">Hagar</option>
+            <option value="weapon_machinegun">Machine Gun</option>
+            <option value="weapon_shotgun">Shotgun</option>
+            <option value="weapon_arc">Arc</option>
+            <option value="weapon_blaster">Blaster</option>
+            <option value="weapon_vaporizer">Vaporizer</option>
+            <option value="weapon_rifle">Rifle</option>
+            <option value="weapon_hook">Grappling Hook</option>
+            <option value="weapon_minelayer">Mine Layer</option>
+            <option value="weapon_seeker">Seeker</option>
+            <option value="weapon_fireball">Fireball</option>
+          </select>
+          <select id="q-source">
+            <option value="">Any source</option>
+            <option value="fps_gratis">dl.xonotic.fps.gratis</option>
+            <option value="xonotic_server">Live Xonotic Server</option>
+            <option value="rexuiz_server">Live Rexuiz Server</option>
+            <option value="xonotic_official">Official Xonotic Release</option>
+            <option value="nexuiz_official">Official Nexuiz Release</option>
+            <option value="rexdlc">Rexuiz Base / DLC</option>
+          </select>
+          <select id="q-license">
+            <option value="">Any license</option>
+            <option value="official_gpl">Official GPL (Nexuiz/Xonotic/Rexuiz)</option>
+            <option value="free_gpl_compatible">Free License (GPL-compatible)</option>
+            <option value="proprietary_port">Proprietary Game Port (Q3/QL/UT/etc)</option>
+            <option value="unknown">Unknown / Unstated</option>
+          </select>
+          <label class="chk"><input type="checkbox" id="q-dedupe" checked /> Unique maps only</label>
+          <label class="chk"><input type="checkbox" id="q-shots" /> Screenshots only</label>
+          <label class="chk"><input type="checkbox" id="q-source-only" /> Has .map source</label>
+          <button id="clear-filters-btn" class="btn btn-ghost">Reset</button>
+        </div>
+
+        <!-- Complex AND / OR / NOT Filter Builder -->
+        <div id="filter-builder" class="builder hidden">
+          <div class="builder-head">
+            <div>
+              <strong>Complex Filter Builder</strong>
+              <span class="muted">Combine rules with AND / OR / NOT groups across servers, tags, licenses, weapons, gametypes, sizes, and dates.</span>
+            </div>
+            <div class="builder-actions">
+              <button id="builder-apply-btn" class="btn btn-primary">Apply Filter</button>
+              <button id="builder-clear-btn" class="btn btn-ghost">Clear Rules</button>
+            </div>
+          </div>
+          <div id="builder-root"></div>
+        </div>
+      </div>
+
+      <div class="status-bar">
+        <span id="results-summary">Loading catalog...</span>
+        <div class="pager" id="pager-top"></div>
+      </div>
+
+      <div id="maps-grid" class="maps-grid"></div>
+      <div id="maps-table-wrap" class="table-wrap hidden"></div>
+      <div class="pager pager-bottom" id="pager-bottom"></div>
+    </section>
+
+    <!-- SERVERS -> MAPS VIEW -->
+    <section id="view-servers" class="view hidden">
+      <div class="toolbar">
+        <div class="search-row">
+          <input type="search" id="srv-search" placeholder="Filter servers by name, IP:port, current map, or FastDL URL..." />
+          <select id="srv-game">
+            <option value="">All games (Xonotic + Rexuiz)</option>
+            <option value="xonotic">Xonotic servers only</option>
+            <option value="rexuiz">Rexuiz servers only</option>
+          </select>
+          <span id="srv-count" class="muted"></span>
+        </div>
+      </div>
+      <div id="servers-table-wrap" class="table-wrap"></div>
+    </section>
+
+    <!-- HISTORICAL REVISIONS VIEW -->
+    <section id="view-history" class="view hidden">
+      <div class="toolbar">
+        <div class="search-row">
+          <input type="search" id="hist-search" placeholder="Search historical Nexuiz & Xonotic maps, authors, or versions (e.g. 2.5.2, 0.8.1)..." />
+          <select id="hist-game">
+            <option value="">All games (Nexuiz + Xonotic + Rexuiz)</option>
+            <option value="nexuiz">Nexuiz (1.1 &rarr; 2.5.2)</option>
+            <option value="xonotic">Xonotic (0.1.0preview &rarr; 0.8.6)</option>
+            <option value="rexuiz">Rexuiz Base / DLC</option>
+          </select>
+          <span id="hist-count" class="muted"></span>
+        </div>
+      </div>
+      <div id="history-table-wrap" class="table-wrap"></div>
+    </section>
+
+    <!-- ARCHIVE & DOWNLOADS VIEW -->
+    <section id="view-archive" class="view hidden">
+      <div id="archive-panel" class="archive-panel"></div>
+    </section>
+  </main>
+
+  <!-- MAP DETAIL MODAL -->
+  <div id="detail-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2 id="detail-title">Map</h2>
+          <p id="detail-sub" class="muted"></p>
+        </div>
+        <button id="modal-close" class="btn">Close (Esc)</button>
+      </div>
+      <div id="detail-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/app.js?v=3"></script>
+</body>
+</html>
